@@ -8,9 +8,7 @@ import (
 	"fmt"
 	"os"
 	"os/exec"
-	"os/signal"
 	"strings"
-	"syscall"
 	"time"
 	"unicode/utf8"
 )
@@ -149,8 +147,7 @@ func runTUI(ctx context.Context, a *app, channels []string) error {
 	}()
 
 	winch := make(chan os.Signal, 1)
-	signal.Notify(winch, syscall.SIGWINCH)
-	defer signal.Stop(winch)
+	defer notifyResize(winch)()
 
 	for {
 		select {

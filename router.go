@@ -24,11 +24,19 @@ func isChannelArg(s string) bool { return channelArgRe.MatchString(s) }
 //	./gochattw <streamer> live
 //	./gochattw <streamer> monitor "aviso"
 func runChannelFirst(channel string, rest []string) error {
-	action := "live"
+	action := ""
 	var tail []string
 	if len(rest) > 0 {
 		action = strings.ToLower(rest[0])
 		tail = rest[1:]
+	}
+
+	// sem ação: abre o chat (TUI se tiver terminal, senão modo linha)
+	if action == "" {
+		if stdinIsTerminal() && stdoutIsTerminal() {
+			return cmdTUI([]string{"-channel", channel})
+		}
+		return cmdChat([]string{"-channel", channel})
 	}
 
 	switch action {

@@ -8,7 +8,7 @@ import (
 	"os"
 )
 
-const version = "1.4.0"
+const version = "1.5.0"
 
 func main() {
 	if err := run(os.Args[1:]); err != nil {
@@ -74,6 +74,7 @@ func usage(w io.Writer) {
 	fmt.Fprint(w, `gochattw — chat universal da Twitch + status de canal, no terminal.
 
 Jeito rápido:
+  gochattw <streamer>                    abre o chat (TUI, ou modo linha sem terminal)
   gochattw <streamer> send "mensagem"    manda no chat do streamer
   gochattw <streamer> read               entra no chat (interativo)
   gochattw <streamer> watch              lê o chat em tempo real

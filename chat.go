@@ -37,11 +37,6 @@ func cmdChat(args []string) error {
 	return runChat(ctx, a, channels, interactive)
 }
 
-func stdinIsTerminal() bool {
-	info, err := os.Stdin.Stat()
-	return err == nil && info.Mode()&os.ModeCharDevice != 0
-}
-
 type chatSession struct {
 	irc     *IRC
 	limiter *Limiter

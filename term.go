@@ -2,7 +2,9 @@ package main
 
 import (
 	"hash/fnv"
+	"io"
 	"os"
+	"os/exec"
 )
 
 var colorOn = detectColor()
@@ -38,3 +40,16 @@ func nickPaint(nick string) string {
 	_, _ = h.Write([]byte(nick))
 	return paint(nickPalette[int(h.Sum32())%len(nickPalette)], nick)
 }
+
+// isTerminal testa de verdade se o arquivo é um tty (stty -g falha em
+// /dev/null, pipe e arquivo). Portável entre Linux e macOS.
+func isTerminal(f *os.File) bool {
+	cmd := exec.Command("stty", "-g")
+	cmd.Stdin = f
+	cmd.Stdout = io.Discard
+	cmd.Stderr = io.Discard
+	return cmd.Run() == nil
+}
+
+func stdinIsTerminal() bool  { return isTerminal(os.Stdin) }
+func stdoutIsTerminal() bool { return isTerminal(os.Stdout) }

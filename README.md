@@ -37,6 +37,13 @@ make build          # gera ./gochattw
 - redimensiona junto com a janela
 - `/join`, `/part`, `/to`, `/channel`, `/channels`, `/help`, `/quit`
 
+Chamar só o canal já abre o chat — TUI se for terminal de verdade, modo linha
+se estiver em pipe/script:
+
+```sh
+./gochattw ana_claudiaofic
+```
+
 **CLI** — modo linha, com pipe e redirecionamento:
 
 ```sh
@@ -64,13 +71,13 @@ O comando lê o cookie `auth-token` do perfil e salva em
 ## Sintaxe rápida
 
 ```sh
+./gochattw <streamer>                     # abre o chat (TUI)
 ./gochattw <streamer> send "mensagem"     # manda no chat
 ./gochattw <streamer> read                # chat no modo linha
 ./gochattw <streamer> tui                 # chat em tela cheia
 ./gochattw <streamer> watch               # só leitura
 ./gochattw <streamer> live                # status da live
 ./gochattw <streamer> monitor "aviso"     # vigia e avisa quando ficar ao vivo
-./gochattw <streamer>                     # atalho pro status
 ```
 
 Exemplos:
@@ -122,6 +129,11 @@ echo "oi" | ./gochattw gaules send
 | `config.go` | env/.env e token.json |
 | `limiter.go` | rate limit do chat |
 | `term.go` | cores do terminal |
+
+## Contribuindo
+
+Quer mandar código? Leia o [CONTRIBUTING.md](CONTRIBUTING.md) — tem setup,
+padrões, testes e o passo a passo pra adicionar uma ação nova.
 
 ## Desenvolvimento
 

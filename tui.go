@@ -97,11 +97,6 @@ func cmdTUI(args []string) error {
 	return runTUI(ctx, a, channels)
 }
 
-func stdoutIsTerminal() bool {
-	info, err := os.Stdout.Stat()
-	return err == nil && info.Mode()&os.ModeCharDevice != 0
-}
-
 func runTUI(ctx context.Context, a *app, channels []string) error {
 	login, token := a.ircIdentity(ctx)
 

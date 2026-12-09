@@ -1,5 +1,11 @@
 # gochattw
 
+[![ci](https://github.com/ATT-Community/gochattw/actions/workflows/ci.yml/badge.svg)](https://github.com/ATT-Community/gochattw/actions/workflows/ci.yml)
+[![release](https://img.shields.io/github/v/release/ATT-Community/gochattw)](https://github.com/ATT-Community/gochattw/releases/latest)
+[![license](https://img.shields.io/github/license/ATT-Community/gochattw)](LICENSE)
+
+**Português** · [English](README.en.md)
+
 Chat universal da Twitch no terminal, escrito em Go puro (zero dependências).
 Lê e envia mensagem em **qualquer canal**, em **vários canais ao mesmo tempo**,
 com **TUI** de tela cheia e **CLI** scriptável — usando o token que já está
@@ -9,11 +15,56 @@ Mantido pela [ATT-Community](https://github.com/ATT-Community).
 
 ## Instalação
 
+### Script (Linux/macOS)
+
+Baixa o binário do último release, sem precisar de Go:
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/ATT-Community/gochattw/main/install.sh | sh
+```
+
+Instala em `/usr/local/bin` se der, senão em `~/.local/bin`. Pra escolher:
+
+```sh
+GOCHATTW_VERSION=v1.5.1 ./install.sh          # versão específica
+GOCHATTW_BIN="$HOME/bin" ./install.sh         # outro destino
+```
+
+### Binário pronto
+
+Pegue o arquivo da sua plataforma em
+[releases](https://github.com/ATT-Community/gochattw/releases/latest):
+
+| sistema | arquitetura | arquivo |
+|---|---|---|
+| Linux | x86_64 | `gochattw_<versão>_linux_amd64.tar.gz` |
+| Linux | arm64 | `gochattw_<versão>_linux_arm64.tar.gz` |
+| macOS | Intel | `gochattw_<versão>_darwin_amd64.tar.gz` |
+| macOS | Apple Silicon | `gochattw_<versão>_darwin_arm64.tar.gz` |
+| Windows | x86_64 | `gochattw_<versão>_windows_amd64.zip` |
+
+```sh
+tar -xzf gochattw_*_linux_amd64.tar.gz
+sudo mv gochattw /usr/local/bin/
+gochattw version
+```
+
+No Windows, descompacte o `.zip` e coloque o `gochattw.exe` em uma pasta do
+`PATH` (ou rode direto por lá). Confira os checksums em `checksums.txt` se quiser:
+
+```sh
+sha256sum -c checksums.txt --ignore-missing
+```
+
+### Via Go
+
 ```sh
 go install github.com/ATT-Community/gochattw@latest
 ```
 
-Ou direto do fonte:
+Requer Go 1.22+. O binário cai em `$(go env GOPATH)/bin`.
+
+### Do fonte
 
 ```sh
 git clone git@github.com:ATT-Community/gochattw.git
@@ -21,6 +72,19 @@ cd gochattw
 make build          # gera ./gochattw
 # ou: go build -o gochattw .
 ```
+
+### Atualizando
+
+O script e o `go install` sempre pegam a última versão — é só rodar de novo:
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/ATT-Community/gochattw/main/install.sh | sh
+gochattw version
+```
+
+Quem instalou por binário também pode baixar o arquivo novo em
+[releases](https://github.com/ATT-Community/gochattw/releases/latest) e
+substituir o executável.
 
 ## Duas interfaces
 

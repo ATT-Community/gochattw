@@ -1,0 +1,77 @@
+version: 2
+
+project_name: gochattw
+
+before:
+  hooks:
+    - go mod tidy
+
+builds:
+  - id: gochattw
+    main: .
+    binary: gochattw
+    env:
+      - CGO_ENABLED=0
+    flags:
+      - -trimpath
+    ldflags:
+      - -s -w
+    goos:
+      - linux
+      - darwin
+      - windows
+    goarch:
+      - amd64
+      - arm64
+
+archives:
+  - id: default
+    formats: [tar.gz]
+    name_template: "{{ .ProjectName }}_{{ .Version }}_{{ .Os }}_{{ .Arch }}"
+    format_overrides:
+      - goos: windows
+        formats: [zip]
+    files:
+      - LICENSE
+      - README.md
+      - README.en.md
+      - CONTRIBUTING.md
+
+checksum:
+  name_template: checksums.txt
+
+snapshot:
+  version_template: "{{ incpatch .Version }}-next"
+
+# desligado de propósito: o repo do GitHub está em SHA-256 e o runner do Actions
+# não clona, então o CI reconstrói o git a partir do tarball (um commit só).
+# As notas de release são escritas no release pelo maintainer.
+changelog:
+  disable: true
+
+release:
+  github:
+    owner: ATT-Community
+    name: gochattw
+  draft: false
+  prerelease: auto
+  # se a release já existe (ex.: rodando o workflow de novo), reaproveita o
+  # corpo e substitui os assets em vez de falhar
+  mode: keep-existing
+  replace_existing_artifacts: true
+  header: |
+    ## gochattw {{ .Tag }}
+
+    Chat universal da Twitch no terminal — binários abaixo, sem precisar de Go.
+
+    ```sh
+    # Linux/macOS (amd64/arm64)
+    curl -fsSL https://raw.githubusercontent.com/ATT-Community/gochattw/main/install.sh | sh
+    ```
+
+    Ou baixe o arquivo da sua plataforma, marque como executável e rode.
+  footer: |
+    **Licença:** MIT © 2026 [ATT-Community](https://github.com/ATT-Community)
+
+    Documentação: [README](https://github.com/ATT-Community/gochattw#readme) ·
+    [Contribuindo](https://github.com/ATT-Community/gochattw/blob/main/CONTRIBUTING.md)

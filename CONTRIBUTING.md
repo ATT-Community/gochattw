@@ -89,6 +89,41 @@ Exemplo: `./gochattw <streamer> <ação>`.
 4. Atualize a ajuda em `usage()` e o `README.md`
 5. Adicione teste se houver lógica de parsing/transformação
 
+## Documentação
+
+O README existe em português (`README.md`) e inglês (`README.en.md`). Mexeu em
+comando, flag ou comportamento? Atualize **os dois** — e mantenha o script de
+instalação (`install.sh`) e a tabela de downloads alinhados com o
+`.goreleaser.yaml` se o nome dos arquivos mudar.
+
+## Release
+
+O release é feito por tag: `v*` dispara o workflow `.github/workflows/release.yml`,
+que builda Linux/macOS/Windows (amd64 + arm64), gera os `.tar.gz`/`.zip` e o
+`checksums.txt`, e publica tudo na release do GitHub.
+
+```sh
+# 1. suba a versão em main.go (const version) e commite
+git commit -am "chore: bump para v1.6.0"
+
+# 2. crie e publique a tag
+git tag -a v1.6.0 -m "gochattw v1.6.0"
+git push origin main v1.6.0
+
+# 3. acompanhe
+gh run watch -R ATT-Community/gochattw
+```
+
+Depois ajuste as notas da release no GitHub — o changelog automático está
+desligado (o repo é SHA-256 e o runner reconstrói o git a partir do tarball, sem
+histórico completo).
+
+Se precisar republicar uma tag existente sem subir versão:
+
+```sh
+gh workflow run release.yml -f tag=v1.6.0
+```
+
 ## Testes
 
 - `go test ./...` precisa passar

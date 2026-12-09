@@ -1,0 +1,53 @@
+name: release
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Tag já existente (ex: v1.5.0)"
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      # O repositório do GitHub está em SHA-256 e o git dos runners não tem
+      # suporte a esse formato ("mismatched algorithms: client sha1; server
+      # sha256"), então o actions/checkout não funciona. Baixamos o tarball do
+      # commit e reconstruímos um repo git local para o GoReleaser.
+      - name: Preparar fonte
+        run: |
+          set -eu
+          TAG="${{ github.event.inputs.tag || github.ref_name }}"
+          echo "TAG=$TAG" >> "$GITHUB_ENV"
+
+          curl -sSL --fail \
+            "https://api.github.com/repos/${{ github.repository }}/tarball/$TAG" \
+            | tar -xz --strip-components=1
+
+          git init -q -b main
+          git remote add origin "https://github.com/${{ github.repository }}"
+          git add -A
+          git -c user.name="github-actions[bot]" \
+              -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+              commit -q -m "release $TAG"
+          git tag "$TAG"
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+
+      - name: GoReleaser
+        uses: goreleaser/goreleaser-action@v6
+        with:
+          version: "~> v2"
+          args: release --clean
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GORELEASER_CURRENT_TAG: ${{ env.TAG }}

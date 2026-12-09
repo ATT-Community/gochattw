@@ -1,0 +1,6 @@
+/gochattw
+/gochattw.exe
+.env
+token.json
+*.test
+dist/

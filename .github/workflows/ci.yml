@@ -9,7 +9,11 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
+      # o repositório está em SHA-256; buscar o commit pelo SHA bruto quebra
+      # o checkout, então pedimos a branch explicitamente
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
 
       - uses: actions/setup-go@v5
         with:
